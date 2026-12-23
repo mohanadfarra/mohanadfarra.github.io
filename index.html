@@ -100,15 +100,8 @@
   .life p{color:var(--stone);font-size:15.5px;margin-top:10px}
 
   /* RESUME */
-  .resume-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:24px}
-  .video{border-radius:var(--r);overflow:hidden;background:var(--ink);aspect-ratio:16/9;position:relative}
-  .video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .video .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#cfc9bd;text-align:center;padding:24px;background:radial-gradient(circle at 30% 20%,#3a3f38,#1F1E1B 70%)}
-  .play{width:72px;height:72px;border-radius:50%;border:1px solid rgba(255,255,255,.4);display:grid;place-items:center}
-  .video .ph b{font-family:var(--serif);font-weight:400;font-size:30px;color:#F4F1EA}
-  .video .ph span{font-size:14px}
-  .cv-card{display:flex;flex-direction:column}
-  .cv-preview{display:block;height:300px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;margin:20px 0;position:relative}
+  .cv-card{display:grid;grid-template-columns:1fr 1.35fr;gap:40px;align-items:center}
+  .cv-preview{display:block;height:300px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;position:relative}
   .cv-preview img{width:100%;transition:transform 6s ease}
   .cv-preview:hover img{transform:translateY(-40%)}
   .cv-preview::after{content:'';position:absolute;inset:auto 0 0 0;height:70px;background:linear-gradient(transparent,#fff)}
@@ -211,7 +204,7 @@
   @media (max-width:1060px){
     .links,.nav .pill{display:none}.menu-btn{display:block}
     .links.open{display:flex;flex-direction:column;position:absolute;top:76px;left:0;right:0;background:var(--linen);border-bottom:1px solid var(--line);padding:22px 32px;gap:16px;font-size:16px}
-    .hero-grid,.about-grid,.resume-grid,.clubs,.feature{grid-template-columns:1fr}
+    .hero-grid,.about-grid,.cv-card,.clubs,.feature{grid-template-columns:1fr}
     .arch{justify-self:start;max-width:380px;margin-left:28px}
     .skills{grid-template-columns:1fr 1fr}
     .photo-card{max-width:380px}
@@ -258,7 +251,6 @@
   .life h3{font-weight:700;font-size:20px}
   .cv-card h3{font-weight:700;font-size:24px}
   .sub{font-weight:700;font-size:24px;letter-spacing:-.015em}
-  .video .ph b{font-weight:600;font-size:22px}
   .proj .num{font-style:normal;font-weight:700;font-size:14px;letter-spacing:.08em;color:var(--gold)}
   .quote{font-family:var(--serif);font-style:normal;font-weight:600;font-size:22px;line-height:1.45;color:var(--navy);border-left:3px solid var(--gold)}
   /* body text in charcoal, muted only for meta */
@@ -296,19 +288,10 @@
   .arch .frame{border-radius:var(--r)}
   .arch .badge{border-radius:10px;border-left:3px solid var(--gold)}
   .life .ico{background:var(--sage-soft);border-radius:10px}
-  .video{background:var(--navy)}
-  .video .ph{background:radial-gradient(circle at 30% 20%,#3E5C76,#1B2A41 70%);color:#C3CCD6}
   .hello::before{background:var(--gold);height:2px}
   .hello{color:var(--slate);font-weight:600;letter-spacing:.04em}
   ::selection{background:#F1E6BF}
   .feature .art{background:linear-gradient(160deg,#3E5C76 0%,#1B2A41 100%)}
-  .yt-facade{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000;display:block}
-  .yt-facade img{width:100%;height:100%;object-fit:cover;display:block;transition:filter .3s}
-  .yt-facade:hover img{filter:brightness(.85)}
-  .yt-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);transition:transform .2s}
-  .yt-facade:hover .yt-play{transform:translate(-50%,-50%) scale(1.08)}
-  .yt-title{position:absolute;left:0;right:0;top:0;padding:16px 20px 40px;text-align:left;color:#fff;font:600 17px/1.3 var(--sans);background:linear-gradient(rgba(0,0,0,.55),transparent)}
-  .yt-watch{position:absolute;right:16px;bottom:16px;background:rgba(15,15,15,.8);color:#fff;font:600 13px var(--sans);padding:9px 14px;border-radius:999px}
 </style>
 </head>
 <body>
@@ -605,26 +588,18 @@
         </div>
       </div>
       <div style="margin-top:84px">
-        <div class="sub reveal">Resume <small>Video &amp; CV</small></div>
-        <div class="resume-grid">
-        <div class="video reveal" id="videoBox">
-          <!-- VIDEO RESUME: paste your YouTube / Vimeo embed link in VIDEO_URL at the bottom of this file -->
-          <div class="ph">
-            <div class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#C9A227"><path d="M8 5v14l11-7z"/></svg></div>
-            <b>Video resume</b>
-            <span>Coming soon</span>
-          </div>
-        </div>
+        <div class="sub reveal">Resume <small>CV</small></div>
         <div class="card cv-card reveal">
-          <div class="label">Curriculum Vitae</div>
-          <h3 style="margin-top:10px">My CV</h3>
-          <a class="cv-preview" href="mohanadfarraCV.pdf" target="_blank" rel="noopener" data-cv-open title="Open my CV"><img src="cv-preview-1.jpg" alt="Preview of Mohanad Alfarra's CV"></a>
-          <div class="actions">
-            <a class="pill solid" href="mohanadfarraCV.pdf" target="_blank" rel="noopener" data-cv-open>Open CV</a>
-            <a class="pill" href="mohanadfarraCV.pdf" download="mohanadfarraCV.pdf">Download PDF ↓</a>
+          <div>
+            <div class="label">Curriculum Vitae</div>
+            <h3 style="margin:10px 0 24px">My CV</h3>
+            <div class="actions">
+              <a class="pill solid" href="mohanadfarraCV.pdf" target="_blank" rel="noopener" data-cv-open>Open CV</a>
+              <a class="pill" href="mohanadfarraCV.pdf" download="mohanadfarraCV.pdf">Download PDF ↓</a>
+            </div>
           </div>
+          <a class="cv-preview" href="mohanadfarraCV.pdf" target="_blank" rel="noopener" data-cv-open title="Open my CV"><img src="cv-preview-1.jpg" alt="Preview of Mohanad Alfarra's CV"></a>
         </div>
-      </div>
       </div>
     </div>
   </section>
@@ -649,30 +624,6 @@
 </footer>
 
 <script>
-  /* ===== VIDEO RESUME =====
-     Paste your video's EMBED link between the quotes, e.g.
-     YouTube: "https://www.youtube.com/embed/VIDEO_ID"
-     Vimeo:   "https://player.vimeo.com/video/VIDEO_ID"          */
-  var VIDEO_URL = "https://www.youtube.com/embed/79mSvUBw9O0?rel=0";
-
-  var VIDEO_ID = (VIDEO_URL.match(/embed\/([^?]+)/)||[])[1];
-  if (VIDEO_ID) {
-    var box=document.getElementById('videoBox');
-    box.innerHTML =
-      '<button class="yt-facade" aria-label="Play video resume">' +
-        '<img src="https://i.ytimg.com/vi/'+VIDEO_ID+'/maxresdefault.jpg" alt="Video resume thumbnail" ' +
-        'onerror="this.src=\'https://i.ytimg.com/vi/'+VIDEO_ID+'/hqdefault.jpg\'">' +
-        '<span class="yt-title">My resume video</span>' +
-        '<span class="yt-play"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7c-.8-2.9-2.5-5.4-5.4-6.2C55.8.1 34 0 34 0S12.2.1 6.9 1.5C4 2.3 2.3 4.8 1.5 7.7.1 13 0 24 0 24s.1 11 1.5 16.3c.8 2.9 2.5 5.4 5.4 6.2C12.2 47.9 34 48 34 48s21.8-.1 27.1-1.5c2.9-.8 4.6-3.3 5.4-6.2C67.9 35 68 24 68 24s-.1-11-1.5-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg></span>' +
-        '<span class="yt-watch">Watch on YouTube</span>' +
-      '</button>';
-    box.querySelector('.yt-facade').addEventListener('click',function(){
-      // Opened from a file on the computer: YouTube blocks the player (Error 153), so open YouTube instead.
-      if (location.protocol==='file:') { window.open('https://www.youtube.com/watch?v='+VIDEO_ID,'_blank'); return; }
-      box.innerHTML='<iframe src="https://www.youtube.com/embed/'+VIDEO_ID+'?autoplay=1&rel=0" title="Video resume" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
-    });
-  }
-
   var btn=document.getElementById('menuBtn'),links=document.getElementById('links'),hdr=document.getElementById('hdr');
   btn.addEventListener('click',function(){links.classList.toggle('open')});
   links.addEventListener('click',function(e){if(e.target.tagName==='A')links.classList.remove('open')});
