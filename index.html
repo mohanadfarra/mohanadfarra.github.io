@@ -136,6 +136,17 @@
   .proj dd{color:var(--ink)}
   .proj .chips{margin-top:auto;padding-top:22px}
 
+  .shot,.shots{margin:0 0 24px}
+  .shot img,.shots img,.shots video,.moments img,.moments video{display:block;width:100%;height:100%;object-fit:cover;border-radius:12px}
+  .shot{aspect-ratio:4/3}
+  .shots{display:grid;grid-template-columns:.93fr 1fr;gap:14px}
+  .moments{display:grid;grid-template-columns:1.333fr 1.5fr;gap:22px;margin-top:22px}
+  .moments figure{padding:12px;display:flex;flex-direction:column}
+  .moments img,.moments video{flex:1;min-height:0}
+  .moments .full{grid-column:1/-1}
+  .moments figcaption{font-size:13.5px;color:var(--stone);padding:14px 8px 6px}
+  @media (max-width:700px){.shots,.moments{grid-template-columns:minmax(0,1fr)}.shots video,.shots img,.moments video,.moments img{height:auto}}
+
   /* SKILLS */
   .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
   .skills h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1;margin-bottom:18px}
@@ -356,6 +367,7 @@
       </div>
             <div class="projects">
         <article class="card proj wide reveal">
+          <div class="shots"><img src="photos/dexter-board.jpg" alt="DEXTER custom circuit board with an ESP32-S3, a motor driver and an IMU" width="644" height="692" loading="lazy"><video src="photos/dexter.mp4" poster="photos/dexter-video.jpg" aria-label="DEXTER robotic arm moving a block and releasing it" width="720" height="720" muted loop playsinline controls preload="none"></video></div>
           <div class="top"><span class="num">01</span><span>Jan – May 2026</span></div>
           <h3>DEXTER</h3>
           <div class="kind">Educational modular robotics platform</div>
@@ -370,6 +382,7 @@
         </article>
 
         <article class="card proj reveal">
+          <div class="shot"><img src="photos/promptwatt-lite.jpg" alt="PromptWATT-Lite prototype with an STM32 board, relays and sensing circuits" width="1200" height="900" loading="lazy"></div>
           <div class="top"><span class="num">02</span><span>Sep – Dec 2025</span></div>
           <h3>PromptWATT-Lite</h3>
           <div class="kind">Smart power monitoring system</div>
@@ -382,6 +395,7 @@
         </article>
 
         <article class="card proj reveal">
+          <div class="shot"><img src="photos/bmo.jpg" alt="BMO smart vending machine with screen, keypad and RFID reader" width="1179" height="884" loading="lazy"></div>
           <div class="top"><span class="num">03</span><span>Jan – May 2025</span></div>
           <h3>BMO</h3>
           <div class="kind">Smart vending machine</div>
@@ -513,6 +527,12 @@
           <div class="chips"><span class="chip">ESP32</span><span class="chip">LoRa</span><span class="chip">4–20 mA sensing</span><span class="chip">Solar power</span><span class="chip">Early warning</span></div>
         </div>
 </div>
+
+      <div class="moments">
+        <figure class="card reveal"><video src="photos/bmo.mp4" poster="photos/bmo-video.jpg" aria-label="Choosing a product on the BMO keypad" width="576" height="432" muted loop playsinline controls preload="none"></video><figcaption>BMO in use: choosing a product on the keypad.</figcaption></figure>
+        <figure class="card reveal"><img src="photos/bmo-award.jpg" alt="Mohanad Alfarra and teammates holding their Best Student Project certificates" width="1179" height="786" loading="lazy"><figcaption>Best Student Project certificate for BMO, MedTech Project Day.</figcaption></figure>
+        <figure class="card full reveal"><img src="photos/tsyp14.jpg" alt="IEEE SMU Student Branch group photo at TSYP14" width="1800" height="755" loading="lazy"><figcaption>With the IEEE SMU Student Branch at TSYP14.</figcaption></figure>
+      </div>
 
     </div>
   </section>
@@ -719,6 +739,9 @@
     "Hands-on learning around robots: sensors, actuators, microcontrollers and embedded systems.":"Apprentissage pratique autour des robots : capteurs, actionneurs, microcontrôleurs et systèmes embarqués.",
     "Community service member":"Membre actif, service à la communauté",
     "Taking part in community and humanitarian initiatives, and growing my communication and teamwork skills along the way.":"Participation à des actions solidaires et humanitaires, qui développent aussi ma communication et mon travail d'équipe.",
+    "Best Student Project certificate for BMO, MedTech Project Day.":"Certificat du meilleur projet étudiant pour BMO, MedTech Project Day.",
+    "BMO in use: choosing a product on the keypad.":"BMO en action : choix d'un produit sur le clavier.",
+    "With the IEEE SMU Student Branch at TSYP14.":"Avec la branche étudiante IEEE de SMU au TSYP14.",
     "Receiving my Lions Club affiliation certificate at SMU.":"Remise de mon certificat d'affiliation au Lions Club à SMU.",
     "About me":"À propos de moi","me":"de moi",
     "I started my engineering studies in":"J'ai commencé mes études d'ingénieur en",
@@ -776,6 +799,13 @@
       window.open(URL.createObjectURL(new Blob([u],{type:'application/pdf'})),'_blank');
     });
   });
+</script>
+<script>
+  /* Project videos play only while they are on screen */
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+    const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.4});
+    document.querySelectorAll('video').forEach(v=>io.observe(v));
+  }
 </script>
 </body>
 </html>
