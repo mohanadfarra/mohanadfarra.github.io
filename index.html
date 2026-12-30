@@ -205,7 +205,7 @@
     .links,.nav .pill{display:none}.menu-btn{display:block}
     .links.open{display:flex;flex-direction:column;position:absolute;top:76px;left:0;right:0;background:var(--linen);border-bottom:1px solid var(--line);padding:22px 32px;gap:16px;font-size:16px}
     .hero-grid,.about-grid,.cv-card,.clubs,.feature{grid-template-columns:1fr}
-    .arch{justify-self:start;max-width:380px;margin-left:28px}
+    .arch{justify-self:start;width:calc(100% - 28px);max-width:380px;margin-left:28px}
     .skills{grid-template-columns:1fr 1fr}
     .photo-card{max-width:380px}
   }
@@ -271,7 +271,7 @@
   header .pill{border-color:rgba(255,255,255,.5);color:#fff}
   header .pill:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
   .menu-btn{color:#fff;border-color:rgba(255,255,255,.35)}
-  @media (max-width:1060px){.links.open{background:var(--navy);border-bottom:0}}
+  @media (max-width:1060px){.links.open{background:var(--navy);border-bottom:0}.lang-btn{margin-left:auto}.nav{gap:12px}}
   /* buttons */
   .pill{border-color:var(--slate);color:var(--slate);border-radius:8px;font-weight:600}
   .pill:hover{background:var(--slate);color:#fff}
@@ -291,6 +291,12 @@
   .hello::before{background:var(--gold);height:2px}
   .hello{color:var(--slate);font-weight:600;letter-spacing:.04em}
   ::selection{background:#F1E6BF}
+  /* goal line and language button */
+  .goal{display:inline-block;margin-top:26px;padding:12px 18px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;color:var(--navy);font-weight:600;font-size:16.5px;line-height:1.5;max-width:520px}
+  .lang-btn{background:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 14px;font-family:var(--sans);font-size:14px;font-weight:600;color:#fff;cursor:pointer;transition:all .25s}
+  .lang-btn:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+  .contact p + p{margin-top:10px}
+  @media (min-width:1061px) and (max-width:1240px){.nav .pill{display:none}}
   .feature .art{background:linear-gradient(160deg,#3E5C76 0%,#1B2A41 100%)}
 </style>
 </head>
@@ -309,6 +315,7 @@
       <a href="#contact">Contact</a>
     </nav>
     <a class="pill" href="mohanadfarraCV.pdf" download="mohanadfarraCV.pdf">Download CV ↓</a>
+    <button class="lang-btn" id="langBtn" type="button" aria-label="Voir cette page en français">FR</button>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu">Menu</button>
   </div>
 </header>
@@ -322,6 +329,7 @@
         <div class="hello">E-Portfolio · SMU MedTech</div>
         <h1>Mohanad<br>Alfarra</h1>
         <div style="font-family:var(--serif);font-weight:600;font-size:clamp(20px,2.2vw,26px);color:var(--slate);margin-top:16px;letter-spacing:-.01em">Computer Systems Engineering Student<br><span style="color:var(--navy)">Robotics &amp; Embedded Systems</span></div>
+        <div class="goal">Looking for a summer 2027 internship in robotics and embedded systems</div>
         <p class="lede">I design custom circuit boards, write real-time firmware and bring sensors, motors and microcontrollers together into working robotic and embedded systems.</p>
         <div class="tags">
           <span class="tag">Embedded Systems</span><span class="tag">Robotics</span><span class="tag">Automation</span><span class="tag">PCB Design</span>
@@ -608,7 +616,8 @@
   <section id="contact" class="contact alt">
     <div class="wrap">
       <div class="label reveal">Get in touch</div>
-      <h2 class="reveal">Let's work <i>together.</i></h2>
+      <h2 class="reveal">Let's turn ideas into <i>things that work.</i></h2>
+      <p class="reveal">Have a robot to build, a board to design or a problem to solve? I'm ready to learn, work hard and build it with you.</p>
       <p class="reveal">I'm always happy to talk about internships, projects or anything engineering.</p>
       <div class="actions reveal">
         <a class="pill solid" href="https://mail.google.com/mail/?view=cm&fs=1&to=mouhanadfarra@gmail.com" target="_blank" rel="noopener">mouhanadfarra@gmail.com</a>
@@ -633,6 +642,127 @@
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
     els.forEach(function(el){io.observe(el)});
   } else { els.forEach(function(el){el.classList.add('in')}); }
+
+  /* French / English. Each English text on the page is looked up here. If you change an English
+     sentence above, change it here too, or that sentence will stay in English in the French version. */
+  var FR={
+    "Projects":"Projets","Experience":"Expérience","Skills":"Compétences","Research":"Recherche","Leadership":"Engagement","About":"À propos","Contact":"Contact",
+    "Download CV ↓":"Télécharger le CV ↓","Menu":"Menu",
+    "E-Portfolio · SMU MedTech":"E-Portfolio · SMU MedTech",
+    "Computer Systems Engineering Student":"Étudiant en ingénierie des systèmes informatiques",
+    "Robotics & Embedded Systems":"Robotique et systèmes embarqués",
+    "Looking for a summer 2027 internship in robotics and embedded systems":"À la recherche d'un stage pour l'été 2027 en robotique et systèmes embarqués",
+    "I design custom circuit boards, write real-time firmware and bring sensors, motors and microcontrollers together into working robotic and embedded systems.":"Je conçois des cartes électroniques sur mesure, j'écris du firmware temps réel et j'assemble capteurs, moteurs et microcontrôleurs pour créer des systèmes robotiques et embarqués qui fonctionnent.",
+    "Embedded Systems":"Systèmes embarqués","Robotics":"Robotique","Automation":"Automatisation","PCB Design":"Conception de PCB",
+    "See my projects →":"Voir mes projets →","More about me":"En savoir plus",
+    "Based in Tunis":"Basé à Tunis","Open to internships & projects":"Ouvert aux stages et aux projets",
+    "Selected":"Sélection de","engineering projects":"projets d'ingénierie",
+    "Hands-on engineering projects at MedTech, from custom circuit boards to full systems.":"Des projets d'ingénierie concrets réalisés à MedTech, de la carte électronique au système complet.",
+    "Jan – May 2026":"Janv. – mai 2026","Sep – Dec 2025":"Sept. – déc. 2025","Jan – May 2025":"Janv. – mai 2025","Jan – May 2024":"Janv. – mai 2024","Apr – May 2026":"Avr. – mai 2026",
+    "Challenge":"Défi","Approach":"Approche","Hardware":"Matériel","Result":"Résultat","Software":"Logiciel","Focus":"Priorité","Models":"Modèles","Method":"Méthode",
+    "Educational modular robotics platform":"Plateforme robotique modulaire éducative",
+    "A robotics platform built on my own custom circuit board, with the work split between two processors so the motors always run smoothly.":"Une plateforme robotique construite autour de ma propre carte électronique, avec le travail réparti entre deux processeurs pour que les moteurs tournent toujours de façon fluide.",
+    "One microcontroller doing vision, Wi-Fi and motors at once makes motor control jittery.":"Un seul microcontrôleur qui gère à la fois la vision, le Wi-Fi et les moteurs rend la commande des moteurs irrégulière.",
+    "Two ESP32-S3 boards: a Commander for vision and Wi-Fi, an Executor only for motor control.":"Deux cartes ESP32-S3 : un « Commander » pour la vision et le Wi-Fi, un « Executor » uniquement pour la commande des moteurs.",
+    "Custom 2-layer PCB designed in Altium with ESP32-S3, motor drivers, IMU and sensor interfaces.":"PCB 2 couches conçu sur Altium avec ESP32-S3, drivers de moteurs, IMU et interfaces de capteurs.",
+    "Board delivered fully assembled and tested, with jitter-free 50 Hz motor control.":"Carte livrée entièrement assemblée et testée, avec une commande des moteurs stable à 50 Hz.",
+    "Altium PCB":"PCB Altium","Embedded C":"C embarqué",
+    "Smart power monitoring system":"Système intelligent de suivi de la consommation électrique",
+    "A platform that measures voltage, current and power in real time and shows it on a web dashboard for safe load management.":"Une plateforme qui mesure la tension, le courant et la puissance en temps réel et les affiche sur un tableau de bord web pour gérer les charges en toute sécurité.",
+    "STM32 with analog sensing circuits, ESP32 for Wi-Fi.":"STM32 avec circuits de mesure analogiques, ESP32 pour le Wi-Fi.",
+    "Embedded firmware, real-time data acquisition and a supervision dashboard.":"Firmware embarqué, acquisition de données en temps réel et tableau de bord de supervision.",
+    "Sensors":"Capteurs",
+    "Smart vending machine":"Distributeur automatique intelligent",
+    "An embedded vending system that brings payment, user input and motorised dispensing together in real time.":"Un distributeur embarqué qui réunit paiement, saisie de l'utilisateur et distribution motorisée en temps réel.",
+    "Raspberry Pi, ESP32, RFID, stepper motors, keypad, LCD and sensors.":"Raspberry Pi, ESP32, RFID, moteurs pas à pas, clavier, écran LCD et capteurs.",
+    "Reliable motor control, signal processing and system stability.":"Commande fiable des moteurs, traitement du signal et stabilité du système.",
+    "Solar panel monitoring":"Surveillance de panneaux solaires",
+    "A camera-based system that spots solar panels and flags problems like misalignment, shading or surface defects.":"Un système à caméra qui repère les panneaux solaires et signale les problèmes comme un mauvais alignement, de l'ombre ou des défauts de surface.",
+    "Raspberry Pi 4 with an RGB camera.":"Raspberry Pi 4 avec une caméra RGB.",
+    "Image processing to detect panels and identify issues automatically.":"Traitement d'images pour détecter les panneaux et identifier les problèmes automatiquement.",
+    "Image processing":"Traitement d'images",
+    "Heart Disease Prediction":"Prédiction des maladies cardiaques","Course project · data":"Projet de cours · données",
+    "Compared four models on 1,025 patient records to predict heart disease, ending with a tool that gives a prediction and a confidence score.":"Comparaison de quatre modèles sur 1 025 dossiers de patients pour prédire les maladies cardiaques, avec au final un outil qui donne une prédiction et un score de confiance.",
+    "Logistic Regression, Decision Tree, Random Forest, MLP.":"Régression logistique, arbre de décision, forêt aléatoire, MLP.",
+    "Preprocessing, scaling, stratified split, GridSearchCV with 5-fold cross-validation.":"Prétraitement, mise à l'échelle, découpage stratifié, GridSearchCV avec validation croisée à 5 plis.",
+    "Professional":"Expérience","experience":"professionnelle",
+    "Two internships in telecommunications and IT infrastructure.":"Deux stages en télécommunications et infrastructure informatique.",
+    "JUNE – JULY 2026":"JUIN – JUILLET 2026","JUNE – JULY 2025":"JUIN – JUILLET 2025",
+    "Full-Stack Developer Intern · IT Department, Complexe TT Kasbah":"Stagiaire développeur full-stack · Direction informatique, Complexe TT Kasbah",
+    "I built a web application to organize and track network equipment and IT hardware in one place. I worked on the REST API with Node.js, Express and PostgreSQL, added secure login with JWT and bcrypt, set up different access levels for administrators and consultants, and packaged everything with Docker.":"J'ai développé une application web pour organiser et suivre les équipements réseau et le matériel informatique au même endroit. J'ai travaillé sur l'API REST avec Node.js, Express et PostgreSQL, ajouté une connexion sécurisée avec JWT et bcrypt, mis en place différents niveaux d'accès pour les administrateurs et les consultants, et déployé le tout avec Docker.",
+    "IT Monitoring & Observability Intern":"Stagiaire en supervision et observabilité informatique",
+    "I designed Zabbix and Grafana dashboards to follow server health: CPU, RAM, disk, network traffic and availability. I also configured monitoring agents, user permissions, email alerts and automated PDF reports. It showed me how much real infrastructure depends on seeing problems before they happen.":"J'ai conçu des tableaux de bord Zabbix et Grafana pour suivre l'état des serveurs : CPU, RAM, disque, trafic réseau et disponibilité. J'ai aussi configuré les agents de supervision, les droits des utilisateurs, les alertes par e-mail et des rapports PDF automatiques. Ce stage m'a montré à quel point une infrastructure réelle dépend de la capacité à voir les problèmes avant qu'ils n'arrivent.",
+    "SMTP alerts":"Alertes SMTP",
+    "Technical":"Compétences","skills":"techniques",
+    "Embedded & Hardware":"Embarqué et matériel","PCB Design (Altium)":"Conception de PCB (Altium)","Sensor Integration":"Intégration de capteurs","Circuit Analysis":"Analyse de circuits","Electronics":"Électronique",
+    "Programming":"Programmation","C, Embedded C":"C, C embarqué","Object-Oriented Programming":"Programmation orientée objet",
+    "Robotics & Control":"Robotique et commande","Motor drivers & stepper control":"Drivers de moteurs et moteurs pas à pas","Real-time control loops":"Boucles de commande temps réel","IMU & sensor integration":"Intégration d'IMU et de capteurs","Actuators & motion systems":"Actionneurs et systèmes de mouvement","Dual-board ESP32 architectures":"Architectures ESP32 à deux cartes","RFID, keypad & LCD interfacing":"Interfaçage RFID, clavier et LCD",
+    "Tools":"Outils",
+    "Certificates: Coursera & Duke University · Java, Python, C":"Certificats : Coursera et Duke University · Java, Python, C",
+    "Problem solving":"Résolution de problèmes","Technical communication":"Communication technique","Teamwork":"Travail d'équipe","Adaptability":"Adaptabilité",
+    "Research & Challenges":"Recherche et défis","& competitions":"et compétitions",
+    "Competition · Highlight":"Compétition · À la une",
+    "PES TGM is one of the biggest national events of the IEEE Power & Energy Society in Tunisia. I competed with a five-member MedTech SMU team on the track for a":"Le PES TGM est l'un des plus grands événements nationaux de l'IEEE Power & Energy Society en Tunisie. J'ai participé avec une équipe MedTech SMU de cinq membres, sur le thème d'une",
+    "national intelligent platform that forecasts rooftop solar production":"plateforme nationale intelligente qui prévoit la production solaire en toiture",
+    "It was an intense experience that pushed me to think about renewable energy and data at a national scale, and to work as a real team under pressure.":"Une expérience intense qui m'a poussé à réfléchir aux énergies renouvelables et aux données à l'échelle nationale, et à travailler en véritable équipe sous pression.",
+    "Renewable energy":"Énergies renouvelables","Solar forecasting":"Prévision solaire",
+    "Go-Ma: Stormwater-Drain Overflow Warning":"Go-Ma : alerte de débordement des égouts pluviaux",
+    "Team of five · Environmental & climate sensing":"Équipe de cinq · Mesure environnementale et climatique",
+    "A low-cost, solar-powered sensor placed inside street drains in Tunisia. It measures how fast the water rises and alerts the municipality and Civil Protection before the drain overflows, from about 15 minutes ahead in a flash flood to over an hour and a half in a slow rise.":"Un capteur solaire à bas coût placé dans les égouts pluviaux en Tunisie. Il mesure la vitesse de montée de l'eau et alerte la municipalité et la Protection civile avant le débordement, d'environ 15 minutes à l'avance lors d'une crue soudaine à plus d'une heure et demie lors d'une montée lente.",
+    "ESP32 field nodes read a 4–20 mA level sensor and send data over their own LoRa radio link, with automatic SMS escalation, so the system keeps working when electricity and the Internet fail. Phase 1 report completed; prototype planned for December 2026.":"Des nœuds ESP32 sur le terrain lisent un capteur de niveau 4–20 mA et envoient les données par leur propre liaison radio LoRa, avec une alerte SMS automatique, pour que le système continue de fonctionner en cas de coupure d'électricité ou d'Internet. Rapport de la phase 1 terminé ; prototype prévu pour décembre 2026.",
+    "4–20 mA sensing":"Mesure 4–20 mA","Solar power":"Énergie solaire","Early warning":"Alerte précoce",
+    "& community":"et vie associative","Extracurricular activities":"Activités associatives",
+    "Sep 2026 – Present":"Sept. 2026 – aujourd'hui","Feb 2024 – Present":"Févr. 2024 – aujourd'hui","Oct 2025 – Present":"Oct. 2025 – aujourd'hui",
+    "Vice Chair & HR Board Member":"Vice-président et membre du bureau, RH",
+    "Welcoming new members, keeping internal communication flowing and helping organize technical activities.":"Accueil des nouveaux membres, communication interne et aide à l'organisation des activités techniques.",
+    "Chapter member":"Membre du chapitre",
+    "Hands-on learning around robots: sensors, actuators, microcontrollers and embedded systems.":"Apprentissage pratique autour des robots : capteurs, actionneurs, microcontrôleurs et systèmes embarqués.",
+    "Community service member":"Membre actif, service à la communauté",
+    "Taking part in community and humanitarian initiatives, and growing my communication and teamwork skills along the way.":"Participation à des actions solidaires et humanitaires, qui développent aussi ma communication et mon travail d'équipe.",
+    "Receiving my Lions Club affiliation certificate at SMU.":"Remise de mon certificat d'affiliation au Lions Club à SMU.",
+    "About me":"À propos de moi","me":"de moi",
+    "I started my engineering studies in":"J'ai commencé mes études d'ingénieur en",
+    "at SMU MedTech, and since then I have been building a foundation that mixes computer science, electronics, embedded systems and networking.":"à SMU MedTech, et depuis, je construis des bases qui mêlent informatique, électronique, systèmes embarqués et réseaux.",
+    "What I enjoy most is understanding":"Ce que j'aime le plus, c'est comprendre","how things connect":"comment les choses s'assemblent",
+    ". Designing a PCB, programming a microcontroller, tuning a motor control loop or integrating sensors: I like seeing the whole system, not only one piece of it.":". Concevoir un PCB, programmer un microcontrôleur, régler une boucle de commande de moteur ou intégrer des capteurs : j'aime voir le système entier, pas seulement une de ses pièces.",
+    "\"I don't just want to become an engineer. I want to turn ideas into things that actually work.\"":"« Je ne veux pas seulement devenir ingénieur. Je veux transformer des idées en choses qui marchent vraiment. »",
+    "Long term, I hope to work on projects that combine hardware and software in":"À long terme, j'espère travailler sur des projets qui associent matériel et logiciel dans",
+    "industrial automation, smart infrastructure, renewable energy and telecommunications":"l'automatisation industrielle, les infrastructures intelligentes, les énergies renouvelables et les télécommunications",
+    "Studying":"Études","Computer Systems Engineering":"Ingénierie des systèmes informatiques","University":"Université","Since":"Depuis","Interests":"Intérêts",
+    "Embedded, Robotics, IoT, Automation":"Embarqué, robotique, IoT, automatisation","Languages":"Langues","English, French, Arabic":"Anglais, français, arabe","Email":"E-mail",
+    "I train":"Je m'entraîne",
+    "Gym, running and calisthenics are part of my routine. Training keeps me disciplined, and that discipline follows me into my studies.":"La musculation, la course et la callisthénie font partie de ma routine. L'entraînement m'apprend la discipline, et cette discipline me suit dans mes études.",
+    "I love traveling":"J'adore voyager",
+    "Discovering new places, cultures and people. Every trip changes the way I look at things a little.":"Découvrir de nouveaux lieux, de nouvelles cultures et de nouvelles personnes. Chaque voyage change un peu mon regard sur les choses.",
+    "I enjoy calm":"J'aime le calme",
+    "Quiet moments are where I recharge and think most clearly. A calm mind makes better decisions.":"C'est dans les moments calmes que je me ressource et que je réfléchis le mieux. Un esprit calme prend de meilleures décisions.",
+    "Resume":"Mon parcours","My CV":"Mon CV (en anglais)","Open CV":"Ouvrir le CV","Download PDF ↓":"Télécharger le PDF ↓",
+    "Get in touch":"Me contacter",
+    "Let's turn ideas into":"Transformons les idées en","things that work.":"projets qui marchent.",
+    "Have a robot to build, a board to design or a problem to solve? I'm ready to learn, work hard and build it with you.":"Un robot à construire, une carte à concevoir ou un problème à résoudre ? Je suis prêt à apprendre, à m'investir et à le construire avec vous.",
+    "I'm always happy to talk about internships, projects or anything engineering.":"Je suis toujours heureux de parler de stages, de projets ou d'ingénierie.",
+    "Tunis, Tunisia":"Tunis, Tunisie"
+  };
+  var langBtn=document.getElementById('langBtn'),nodes=[],n,lang='en';
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  while(n=walker.nextNode()){
+    var tag=n.parentNode.nodeName,t=n.nodeValue.replace(/\s+/g,' ').trim();
+    if(t&&tag!=='SCRIPT'&&n.parentNode!==langBtn&&FR[t]) nodes.push({n:n,en:n.nodeValue,fr:n.nodeValue.replace(/\S[\s\S]*\S|\S/,function(){return FR[t]})});
+  }
+  var enTitle=document.title;
+  function setLang(l){
+    lang=l;var fr=l==='fr';
+    nodes.forEach(function(x){x.n.nodeValue=fr?x.fr:x.en});
+    document.documentElement.lang=l;
+    document.title=fr?'Mohanad Alfarra · E-Portfolio (français)':enTitle;
+    langBtn.textContent=fr?'EN':'FR';
+    langBtn.setAttribute('aria-label',fr?'View this page in English':'Voir cette page en français');
+  }
+  langBtn.addEventListener('click',function(){
+    setLang(lang==='fr'?'en':'fr');
+    try{history.replaceState(null,'',(lang==='fr'?'?lang=fr':location.pathname)+location.hash)}catch(e){}
+  });
+  if(/[?&]lang=fr\b/.test(location.search)) setLang('fr');
 
   /* Open the CV in a new tab. Browsers block opening a PDF stored inside the page itself,
      so in the single-file version it is turned into a temporary file first. */
